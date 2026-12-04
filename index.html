@@ -1,84 +1,122 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shotaro Takakura — Portfolio</title>
-<meta name="description" content="Showreel and selected work by Shotaro Takakura: AI short films, motion graphics, writing and small interactive projects.">
+<title data-en="Shotaro Takakura — Portfolio">高倉正太郎｜ポートフォリオ</title>
+<meta name="description" content="高倉正太郎のポートフォリオ。AI短編映像、モーショングラフィックス、文章、インタラクティブ作品。"
+  data-en="Showreel and selected work by Shotaro Takakura: AI short films, motion graphics, writing and small interactive projects.">
 <style>
-  :root { --bg:#0e0e10; --fg:#ececec; --mute:#9a9aa2; --line:#26262b; --accent:#e8b45a; }
+  :root { --bg:#0e0e10; --fg:#ececec; --mute:#9a9aa2; --line:#303036; --accent:#e8b45a; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 Georgia, "Times New Roman", serif; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 Georgia, "Times New Roman", "Yu Mincho", serif; }
   main { max-width:960px; margin:0 auto; padding:48px 16px 64px; }
+  header { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; margin-bottom:32px; }
   h1 { font-weight:normal; letter-spacing:.08em; font-size:2rem; margin:0 0 4px; }
-  .sub { color:var(--mute); margin:0 0 32px; }
-  video { width:100%; border:1px solid var(--line); background:#000; display:block; }
+  .sub { color:var(--mute); margin:0; }
+  .languages { display:flex; gap:4px; }
+  .languages a { display:block; padding:6px 12px; border:1px solid var(--line); text-decoration:none; }
+  .languages a[aria-current="true"] { color:var(--accent); border-color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  video { width:100%; aspect-ratio:16 / 9; border:1px solid var(--line); background:#000; display:block; }
+  .showreel-caption { margin-top:8px; }
   h2 { font-weight:normal; letter-spacing:.06em; font-size:1.2rem; border-bottom:1px solid var(--line); padding-bottom:6px; margin:48px 0 16px; }
-  .work { display:grid; grid-template-columns:200px 1fr; gap:20px; margin-bottom:28px; }
+  .work { display:grid; grid-template-columns:200px 1fr; align-items:start; gap:20px; margin-bottom:28px; }
   .work img { width:100%; border:1px solid var(--line); display:block; }
   .work h3 { margin:0 0 4px; font-weight:normal; font-size:1.1rem; }
-  .meta { color:var(--accent); font-size:.85rem; margin:0 0 6px; }
   .work p { margin:0 0 6px; }
+  .work .meta { color:var(--accent); font-size:.875rem; }
+  .work-video { grid-template-columns:minmax(0, .95fr) minmax(0, 1fr); }
+  .work-text { grid-template-columns:1fr; }
   a { color:var(--fg); }
   ul.list { padding-left:18px; }
   ul.list li { margin-bottom:6px; }
   footer { color:var(--mute); margin-top:56px; font-size:.9rem; }
-  @media (max-width:640px) { .work { grid-template-columns:1fr; } }
+  @media (max-width:640px) {
+    main { padding-top:24px; }
+    .work { grid-template-columns:1fr; gap:12px; }
+  }
 </style>
+<script defer src="language.js"></script>
 </head>
 <body>
 <main>
-  <h1>SHOTARO TAKAKURA</h1>
-  <p class="sub">AI filmmaking · writing · motion graphics — Tokyo, Japan</p>
+  <header>
+    <div>
+      <h1 data-en="SHOTARO TAKAKURA">高倉正太郎</h1>
+      <p class="sub" data-en="AI filmmaking, writing and motion graphics · Tokyo, Japan">AI映像制作・文章・モーショングラフィックス｜東京</p>
+    </div>
+    <nav class="languages" aria-label="表示言語" data-en="Language">
+      <a href="?lang=ja" lang="ja" hreflang="ja" data-language="ja" aria-current="true">日本語</a>
+      <a href="?lang=en" lang="en" hreflang="en" data-language="en">English</a>
+    </nav>
+  </header>
 
-  <video controls preload="metadata" poster="showreel-2026-thumb.jpg">
-    <source src="showreel-2026.mp4" type="video/mp4">
+  <video controls playsinline preload="metadata" poster="showreel-2026-thumb.jpg" aria-label="ショーリール 2026" data-en="Showreel 2026">
+    <source src="showreel-2026.mp4?v=20261205" type="video/mp4">
   </video>
-  <p class="sub" style="margin-top:8px">Showreel 2026 (1:12). <a href="showreel-2026.mp4">Download MP4</a></p>
+  <p class="sub showreel-caption">
+    <span data-en="Showreel 2026 (1:12).">ショーリール 2026（1分12秒）</span>
+    <a href="showreel-2026.mp4?v=20261205" data-en="Download MP4">MP4をダウンロード</a>
+  </p>
 
-  <h2>Films</h2>
+  <h2 data-en="Films">映像作品</h2>
 
-  <div class="work">
-    <img src="the-last-word.jpg" alt="Still from The Last Word: a child beside a glowing home AI by a fireplace">
+  <article class="work">
+    <img src="the-last-word.jpg" alt="暖炉のそばで光る家庭用AIと子ども"
+      data-en="A child beside a glowing home AI by a fireplace">
     <div>
-      <h3>The Last Word</h3>
-      <p class="meta">AI short film · 82 s · 2026 · AI LAB CREATION, Open Division entry</p>
-      <p>2089. The last speaker of a mountain language has died, and the only one who still remembers it is an old home AI. A hearing declares the language dead; a child by a fireplace proves it is still alive.</p>
-      <p>Script, edit and original score by me. Stills generated with Gemini, motion with AKOOL image-to-video and talking photo, extra voices with edge-tts. The language “Kaelun” is fictional.</p>
+      <h3 data-en="The Last Word">The Last Word｜最後の言葉</h3>
+      <p class="meta" data-en="AI short film · 1:22 · 2026 · AI LAB CREATION Open Division entry">AI短編映画｜1分22秒｜2026年｜AI LAB CREATION 自由部門応募作</p>
+      <p data-en="In 2089, the last speaker of a mountain language has died. An old home AI is the only one who remembers it. A hearing declares the language dead. A child by a fireplace proves it is still alive.">2089年、山間部で話されていた言語の最後の話者が亡くなる。その言葉を覚えているのは古い家庭用AIだけ。審問で消滅を宣告された言葉を、暖炉のそばにいる子どもがよみがえらせる。</p>
+      <p data-en="Script, editing and original score by Shotaro Takakura. Images were generated with Gemini, motion with AKOOL, and additional voices with edge-tts. Kaelun is a fictional language.">脚本・編集・オリジナル音楽は高倉正太郎。静止画にGemini、動画化にAKOOL、追加音声にedge-ttsを使用。作中の言語「Kaelun」は架空です。</p>
     </div>
-  </div>
+  </article>
 
-  <div class="work">
-    <img src="kitaku-no-oshi.jpg" alt="Frame from Kitaku no Oshi: a hillside road and a title card">
+  <article class="work work-video">
     <div>
-      <h3>Kitaku no Oshi — Three Hills of Kita Ward</h3>
-      <p class="meta">Vertical motion-graphics short · 56 s · 2026 · Kumamoto City Kita Ward media contest entry</p>
-      <p>A hand-built motion-graphics piece about a ward in Kumamoto: a battlefield slope now covered in cherry blossoms, the biggest watermelon fields in Japan, and a hot-spring town that has been running since the Meiji era.</p>
-      <p><a href="https://youtube.com/shorts/c33shKH-MYc">Watch on YouTube</a></p>
+      <video controls playsinline preload="none" poster="still-warm-thumb.jpg" aria-label="短編映画 あたたかい" data-en="STILL WARM short film">
+        <source src="still-warm.mp4" type="video/mp4">
+      </video>
     </div>
-  </div>
+    <div>
+      <h3 data-en="STILL WARM">あたたかい｜STILL WARM</h3>
+      <p class="meta" data-en="AI short film · 1:15 · 2026 · AI LAB CREATION Open Division entry">AI短編映画｜1分15秒｜2026年｜AI LAB CREATION 自由部門応募作</p>
+      <p data-en="In a snowbound mountain village, an old vending machine is the last light still on. For forty years, a woman has come every night for a warm drink. The machine tells their story through its digital display.">雪深い山あいの村で、最後まで灯りをともす自動販売機。毎晩、温かい飲み物をひとつ買いに来る女性を、40年見守ってきた。二人の物語を、自販機の電光表示が語る。</p>
+      <p data-en="Japanese on-screen text with English subtitles. Made with Gemini for stills, AKOOL for motion, and Claude for story, editing and sound.">日本語の画面表示・英語字幕付き。静止画にGemini、動画化にAKOOL、物語・編集・音の制作にClaudeを使用。</p>
+    </div>
+  </article>
 
-  <h2>In development</h2>
-  <div class="work" style="grid-template-columns:1fr">
+  <article class="work work-text">
     <div>
       <h3>Lost Property, Tomorrow</h3>
-      <p class="meta">Teaser for a six-episode limited series · about 90 s · for Cascade Greenlight</p>
-      <p>At the last station on a Tokyo commuter line, a night clerk in the lost-and-found office starts receiving items that people will lose tomorrow — until she finds a tag with her own name on it. Script, 17-shot list and subtitles are written; shots will be generated in Cascade with Seedance.</p>
+      <p class="meta" data-en="Series teaser · 1:15 · 2026 · Cascade Greenlight entry">シリーズ予告編｜1分15秒｜2026年｜Cascade Greenlight 応募作</p>
+      <p data-en="At the last station on a Tokyo commuter line, a night clerk starts receiving items that people will lose tomorrow. Then a tag arrives bearing the clerk’s own name.">東京の通勤路線の終点にある遺失物取扱所。夜勤の係員のもとに、明日になって人がなくすはずの物が届きはじめる。やがて、係員自身の名前が書かれた札が届く。</p>
+      <p><a href="https://youtu.be/YFGqkHwWUY0" data-en="Watch the teaser on YouTube">予告編をYouTubeで見る</a></p>
     </div>
-  </div>
+  </article>
 
-  <h2>Other work</h2>
+  <h2 data-en="Other work">その他の作品</h2>
   <ul class="list">
-    <li><a href="https://classnow.itch.io/in-the-black">In the Black</a> — browser game with design document and budget (ZOUD GameLab jam, 2026)</li>
-    <li><a href="https://devpost.com/software/veil-1pr6b7">Veil</a> — hybrid on-device AI project (#BuildHybridAI 2026), <a href="https://youtu.be/gEQJn1P5fXA">video</a></li>
-    <li><a href="https://devpost.com/software/phantom-watt-hunter">Phantom Watt Hunter</a> — standby-power audit tool, <a href="https://youtu.be/r3P1oPuDQMY">video</a></li>
-    <li><a href="https://devpost.com/software/lessonpack">LessonPack</a> — offline language lessons for shared phones, <a href="https://youtu.be/4KsMtj0pSYU">video</a></li>
-    <li><a href="https://devpost.com/software/pause-before-pay">Pause Before Pay</a> — on-device scam-message checker, <a href="https://youtu.be/_ySNtQo9DbI">video</a></li>
-    <li><a href="https://github.com/Class-now">GitHub: Class-now</a></li>
+    <li><a href="https://classnow.itch.io/in-the-black">In the Black</a>
+      <span data-en="— browser game with a design document and budget (ZOUD GameLab jam, 2026)">：設計書と予算資料を付けたブラウザゲーム（ZOUD GameLab jam、2026年）</span></li>
+    <li><a href="https://devpost.com/software/veil-1pr6b7">Veil</a>
+      <span data-en="— hybrid on-device AI project (#BuildHybridAI 2026)">：端末内処理を組み合わせたAIプロジェクト（#BuildHybridAI 2026）</span>
+      <a href="https://youtu.be/gEQJn1P5fXA" data-en="Video">動画</a></li>
+    <li><a href="https://devpost.com/software/phantom-watt-hunter">Phantom Watt Hunter</a>
+      <span data-en="— standby-power audit tool">：待機電力を調べるツール</span>
+      <a href="https://youtu.be/r3P1oPuDQMY" data-en="Video">動画</a></li>
+    <li><a href="https://devpost.com/software/lessonpack">LessonPack</a>
+      <span data-en="— offline language lessons for shared phones">：共有スマートフォン向けのオフライン語学教材</span>
+      <a href="https://youtu.be/4KsMtj0pSYU" data-en="Video">動画</a></li>
+    <li><a href="https://devpost.com/software/pause-before-pay">Pause Before Pay</a>
+      <span data-en="— on-device scam-message checker">：端末上で詐欺メッセージを確認するツール</span>
+      <a href="https://youtu.be/_ySNtQo9DbI" data-en="Video">動画</a></li>
+    <li><a href="https://github.com/Class-now">GitHub · Class-now</a></li>
   </ul>
 
   <footer>
-    Shotaro Takakura · Kokugakuin University, Faculty of Letters ·
+    <span data-en="Shotaro Takakura · Kokugakuin University, Faculty of Letters">高倉正太郎｜國學院大學 文学部</span> ·
     <a href="mailto:shotaro.takakura@gmail.com">shotaro.takakura@gmail.com</a> ·
     <a href="https://www.linkedin.com/in/shotaro-takakura-4a35b03bb/">LinkedIn</a>
   </footer>
