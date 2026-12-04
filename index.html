@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Shotaro Takakura — Portfolio">高倉正太郎｜ポートフォリオ</title>
-<meta name="description" content="高倉正太郎のポートフォリオ。AI短編映像、モーショングラフィックス、文章、インタラクティブ作品。"
-  data-en="Showreel and selected work by Shotaro Takakura: AI short films, motion graphics, writing and small interactive projects.">
+<meta name="description" content="高倉正太郎のポートフォリオ。SNS向け動画・図解、AI短編映像、モーショングラフィックス、文章、インタラクティブ作品。"
+  data-en="Showreel and selected work by Shotaro Takakura: social media videos and graphics, AI short films, motion graphics, writing and interactive projects.">
 <style>
   :root { --bg:#0e0e10; --fg:#ececec; --mute:#9a9aa2; --line:#303036; --accent:#e8b45a; }
   * { box-sizing:border-box; }
@@ -20,6 +20,7 @@
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   video { width:100%; aspect-ratio:16 / 9; border:1px solid var(--line); background:#000; display:block; }
   .showreel-caption { margin-top:8px; }
+  .section-link { display:inline-block; margin-top:8px; }
   h2 { font-weight:normal; letter-spacing:.06em; font-size:1.2rem; border-bottom:1px solid var(--line); padding-bottom:6px; margin:48px 0 16px; }
   .work { display:grid; grid-template-columns:200px 1fr; align-items:start; gap:20px; margin-bottom:28px; }
   .work img { width:100%; border:1px solid var(--line); display:block; }
@@ -27,6 +28,8 @@
   .work p { margin:0 0 6px; }
   .work .meta { color:var(--accent); font-size:.875rem; }
   .work-video { grid-template-columns:minmax(0, .95fr) minmax(0, 1fr); }
+  .work-vertical { grid-template-columns:220px minmax(0, 1fr); }
+  .work-vertical video { max-width:220px; aspect-ratio:9 / 16; }
   .work-text { grid-template-columns:1fr; }
   a { color:var(--fg); }
   ul.list { padding-left:18px; }
@@ -35,6 +38,7 @@
   @media (max-width:640px) {
     main { padding-top:24px; }
     .work { grid-template-columns:1fr; gap:12px; }
+    .work-vertical > div { grid-row:1; }
   }
 </style>
 <script defer src="language.js"></script>
@@ -59,6 +63,40 @@
     <span data-en="Showreel 2026 (1:12).">ショーリール 2026（1分12秒）</span>
     <a href="showreel-2026.mp4?v=20261205" data-en="Download MP4">MP4をダウンロード</a>
   </p>
+  <a class="section-link" href="#social" data-en="View social media work">SNS向け制作例を見る</a>
+
+  <section id="social" aria-labelledby="social-heading">
+    <h2 id="social-heading" data-en="Social media work">SNS向け制作例</h2>
+
+    <article class="work work-vertical">
+      <video controls playsinline preload="none" poster="bova-windows-thumb.jpg"
+        aria-label="縦型動画 窓は、ぜんぶ吹き出しだった。" data-en="Vertical video: The Windows Were Speech Bubbles">
+        <source src="bova-windows.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h3 data-en="The Windows Were Speech Bubbles">窓は、ぜんぶ吹き出しだった。</h3>
+        <p class="meta" data-en="Vertical video · 0:54 · 2026 · Brain Online Video Award (BOVA) entry">縦型動画｜54秒｜2026年｜Brain Online Video Award（BOVA）応募作品</p>
+        <p data-en="A self-produced entry for the LY Corporation brief. What looks like a chat screen turns out to be the windows of an apartment building. As the camera keeps pulling back, the lights across the city form a giant exclamation mark.">LINEヤフーの課題を題材にした自主制作。チャットの吹き出しに見えた光が、カメラを引くとマンションの窓に。さらに引くと、街の窓明かりが大きな「！」を描きます。</p>
+      </div>
+    </article>
+
+    <article class="work work-video">
+      <video controls playsinline preload="none" poster="ceramics-a-day-thumb.jpg"
+        aria-label="動画 セラミックスを探す、ある一日。" data-en="Video: A Day Looking for Ceramics">
+        <source src="ceramics-a-day.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h3 data-en="A Day Looking for Ceramics">セラミックスを探す、ある一日。</h3>
+        <p class="meta" data-en="YouTube video and graphic posts · 1:00 · 2026 · Ceramic Society of Japan contest entries">YouTube動画・図解投稿｜約1分｜2026年｜日本セラミックス協会コンテスト応募作品</p>
+        <p data-en="A one-minute video and two graphic posts about ceramics in everyday life. The subjects range from tiny components inside a phone to a concept for charging a device by walking.">身近なセラミックスを題材にした約1分の動画と図解2点。スマートフォンの中の小さな部品から、歩くたびに充電する仕組みのアイデアまでを紹介します。</p>
+        <ul class="list">
+          <li><a href="https://youtu.be/IXx3AZ6D2HM" data-en="Watch the video on YouTube">動画をYouTubeで見る</a></li>
+          <li><a href="https://www.youtube.com/post/Ugkxug4MTRrhLVTjhmljYa1JiaQAu8_SDumY" data-en="Graphic: About a thousand ceramic components in your hand">図解「手のひらの中に、セラミックスが約1000粒。」</a></li>
+          <li><a href="https://www.youtube.com/post/UgkxOgYH5P5uMb1mkKslsWutktkkTAA411vd" data-en="Graphic: Charge with every step">図解「歩くたびに、充電。」</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
 
   <h2 data-en="Films">映像作品</h2>
 
