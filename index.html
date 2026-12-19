@@ -2,6 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>
+  // 旧URL（github.io）で開いた人を新しい住所へ送る。?lang= と #見出し は引き継ぐ
+  if (location.hostname === "class-now.github.io") {
+    location.replace("https://shotarotakakura.com/portfolio/" + location.search + location.hash);
+  }
+</script>
+<link rel="canonical" href="https://shotarotakakura.com/portfolio/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Shotaro Takakura — Portfolio">高倉正太郎｜ポートフォリオ</title>
 <meta name="description" content="高倉正太郎のポートフォリオ。SNS向け動画・図解、AI短編映像、モーショングラフィックス、文章、インタラクティブ作品。"
@@ -40,6 +47,18 @@
   ul.list { padding-left:18px; }
   ul.list li { margin-bottom:6px; }
   footer { color:var(--mute); margin-top:56px; font-size:.9rem; }
+  .film-play { display:block; position:relative; aspect-ratio:16 / 9; border:1px solid var(--line); background:#000; }
+  .film-play img, .film-play iframe { width:100%; height:100%; border:0; display:block; object-fit:cover; }
+  .film-play::after { content:""; position:absolute; inset:0; margin:auto; width:76px; height:76px; border-radius:50%;
+    background:rgba(14,14,16,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8b45a' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 38px no-repeat; border:1px solid var(--accent); }
+  .film-play.playing::after { content:none; }
+  .featured .work { margin-top:16px; }
+  /* AI導入のページから来たとき、右から幕が引かれるように切り替わる */
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root) { animation:none; mix-blend-mode:normal; }
+  ::view-transition-new(root) { animation:curtain .85s cubic-bezier(.76, 0, .24, 1) both; mix-blend-mode:normal; }
+  @keyframes curtain { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
+  @media (prefers-reduced-motion:reduce) { @view-transition { navigation:none; } }
   @media (max-width:640px) {
     main { padding-top:24px; }
     .work { grid-template-columns:1fr; gap:12px; }
@@ -47,6 +66,7 @@
   }
 </style>
 <script defer src="language.js"></script>
+<script defer src="player.js"></script>
 </head>
 <body>
 <main>
@@ -62,8 +82,25 @@
   </header>
   <div class="intro">
     <span data-en="Videos and flyers for businesses and organizations.">事業者・団体の動画とチラシを制作します。</span>
-    <nav><a href="#social" data-en="Selected work">制作例</a><a href="#contact" data-en="Rates &amp; contact">料金・ご相談</a></nav>
+    <nav><a href="#social" data-en="Selected work">制作例</a><a href="#contact" data-en="Rates &amp; contact">料金・ご相談</a><a href="https://shotarotakakura.com/" data-en="AI consulting (Japanese) →">AI導入・研修 →</a></nav>
   </div>
+
+  <section class="featured" aria-labelledby="featured-heading">
+    <h2 id="featured-heading" data-en="The Last Word">The Last Word｜最後の言葉</h2>
+    <a class="film-play" href="https://youtu.be/p9SJ1o1zdzI" data-youtube="p9SJ1o1zdzI" aria-label="The Last Word の予告編を再生" data-en="Play the trailer for The Last Word">
+      <img src="the-last-word-poster.jpg" width="1920" height="1080" alt="暖炉のそばで光る家庭用AIと子ども"
+        data-en="A child beside a glowing home AI by a fireplace">
+    </a>
+    <article class="work work-text">
+      <div>
+        <p class="meta" data-en="AI film trailer · 1:22 · 2026 · AKOOL Film Challenge entry">AI映画予告編｜1分22秒｜2026年｜AKOOL Film Challenge 応募版</p>
+        <p data-en="In 2089, the last speaker of a mountain language has died. An old home AI is the only one who remembers it. A hearing declares the language dead. A child by a fireplace proves it is still alive.">2089年、山間部で話されていた言語の最後の話者が亡くなる。その言葉を覚えているのは古い家庭用AIだけ。審問で消滅を宣告された言葉を、暖炉のそばにいる子どもがよみがえらせる。</p>
+        <p data-en="For the AKOOL entry, Shotaro Takakura used Claude for the script, editing and original score. Images were generated with Gemini, motion with AKOOL, and additional voices with edge-tts. Kaelun is a fictional language.">AKOOL応募版は、高倉正太郎が脚本・編集・オリジナル音楽の制作にClaudeを使用。静止画にGemini、動画化にAKOOL、追加音声にedge-ttsを使用。作中の言語「Kaelun」は架空です。</p>
+        <a href="https://youtu.be/p9SJ1o1zdzI" data-en="Watch the AKOOL Film Challenge version on YouTube (1:22)">AKOOL応募版をYouTubeで見る（1分22秒）</a>
+        <p class="meta" data-en="A separate version was submitted to the AI LAB CREATION Open Division.">別版の応募先　AI LAB CREATION 自由部門</p>
+      </div>
+    </article>
+  </section>
 
   <section id="social" aria-labelledby="social-heading">
     <h2 id="social-heading" data-en="Ads, product demos and explainers">広告・サービス紹介・解説</h2>
@@ -130,19 +167,6 @@
 
 
   <h2 data-en="Films">映像作品</h2>
-
-  <article class="work">
-    <img src="the-last-word.jpg" alt="暖炉のそばで光る家庭用AIと子ども"
-      data-en="A child beside a glowing home AI by a fireplace">
-    <div>
-      <h3 data-en="The Last Word">The Last Word｜最後の言葉</h3>
-      <p class="meta" data-en="AI film trailer · 1:22 · 2026 · AKOOL Film Challenge entry">AI映画予告編｜1分22秒｜2026年｜AKOOL Film Challenge 応募版</p>
-      <p data-en="In 2089, the last speaker of a mountain language has died. An old home AI is the only one who remembers it. A hearing declares the language dead. A child by a fireplace proves it is still alive.">2089年、山間部で話されていた言語の最後の話者が亡くなる。その言葉を覚えているのは古い家庭用AIだけ。審問で消滅を宣告された言葉を、暖炉のそばにいる子どもがよみがえらせる。</p>
-      <p data-en="For the AKOOL entry, Shotaro Takakura used Claude for the script, editing and original score. Images were generated with Gemini, motion with AKOOL, and additional voices with edge-tts. Kaelun is a fictional language.">AKOOL応募版は、高倉正太郎が脚本・編集・オリジナル音楽の制作にClaudeを使用。静止画にGemini、動画化にAKOOL、追加音声にedge-ttsを使用。作中の言語「Kaelun」は架空です。</p>
-      <a href="https://youtu.be/p9SJ1o1zdzI" data-en="Watch the AKOOL Film Challenge version on YouTube (1:22)">AKOOL応募版をYouTubeで見る（1分22秒）</a>
-      <p class="meta" data-en="A separate version was submitted to the AI LAB CREATION Open Division.">別版の応募先　AI LAB CREATION 自由部門</p>
-    </div>
-  </article>
 
   <article class="work work-video">
     <div>
