@@ -1,0 +1,205 @@
+/* 基本 */
+:root {
+  color-scheme:light;
+  --ink:#16212e;
+  --page:#fff;
+  --soft:#edf2f6;
+  --muted:#4b5a69;
+  --line:#c5d0da;
+  --link:#174ea6;
+  --yellow:#ffd83d;
+  --ja:"Hiragino Sans","BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;
+  --en:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+* { box-sizing:border-box }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
+html:has(dialog[open]) { overflow:hidden }
+body { margin:0; color:var(--ink); background:var(--page); font:1rem/1.8 var(--ja); overflow-wrap:break-word }
+body:lang(en) { font-family:var(--en); line-height:1.65 }
+h1,h2,h3,p,figure,dl,dd { margin:0 }
+h1,h2,h3 { line-height:1.45; text-wrap:balance }
+h1:lang(ja),h2:lang(ja),h3:lang(ja) { word-break:auto-phrase }
+h2 { font-size:clamp(1.5rem,3vw,2.1rem) }
+h3 { font-size:1.15rem }
+a { color:var(--link); text-underline-offset:.25em }
+a:hover { text-decoration-thickness:2px }
+summary { cursor:pointer }
+video { display:block; width:100%; aspect-ratio:16/9; background:#000 }
+:focus-visible { outline:3px solid var(--link); outline-offset:3px }
+:target { scroll-margin-top:20px }
+
+/* 全幅の面。中身は1120pxにそろえる */
+main>* { padding-inline:max(5%,calc(50% - 560px)) }
+section { padding-block:72px }
+
+/* 共通部品 */
+.lead { max-width:46em; margin-top:14px }
+.meta { color:var(--muted); font-size:.875rem }
+.button { display:inline-block; padding:12px 22px; border-radius:4px; color:#fff; background:var(--ink); font-weight:700; text-decoration:none }
+.button:hover { background:var(--link) }
+.status { display:inline-block; padding:1px 10px; border-radius:3px; color:#0d5637; background:#d9efe2; font-size:.8rem; font-weight:700 }
+.list,.steps { margin:12px 0; padding-left:1.4em }
+.list li,.steps li { margin-bottom:6px }
+.credits { margin-top:12px; color:var(--muted); font-size:.875rem }
+.credits p { margin:8px 0 }
+
+/* 見出し部 */
+header { display:flex; align-items:center; gap:10px 28px; padding-block:16px; border-bottom:1px solid var(--line); font-size:.9rem }
+.signature { display:flex; align-items:center; gap:10px; margin-right:auto; font-size:1.15rem; font-weight:700 }
+.signature i { width:24px; height:22px; background:linear-gradient(90deg,var(--ink) 22%,transparent 22% 39%,var(--ink) 39% 61%,transparent 61% 78%,var(--yellow) 78%); transform:skew(-18deg) }
+.ai-link,.languages a { padding-block:8px }
+.ai-link { font-weight:700 }
+.languages { display:flex; gap:16px }
+.languages a { color:var(--muted); text-decoration:none }
+.languages [aria-current] { color:var(--ink); font-weight:700; box-shadow:inset 0 -3px var(--yellow) }
+
+/* 最初の画面 */
+.hero { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:44px; align-items:center; padding-block:44px 60px }
+h1 { font-size:clamp(1.9rem,3.8vw,2.95rem); line-height:1.4 }
+h1:lang(en) br { display:none }
+.pitch>p { max-width:35em; margin-top:18px }
+.actions { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:24px }
+.actions a:not(.button) { padding-block:6px; font-size:.92rem; font-weight:700 }
+.actions .button { flex-basis:100%; max-width:20em; text-align:center }
+.facts { margin-top:24px; border-top:1px solid var(--line); font-size:.9rem; line-height:1.65 }
+.facts div { display:grid; grid-template-columns:3.6em 1fr; padding-block:9px; border-bottom:1px solid var(--line) }
+.facts dt { font-weight:700 }
+.shorts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.shorts video { aspect-ratio:9/16; border-radius:6px }
+.shorts h2 { margin-top:12px; font-size:1rem }
+.shorts .meta,.shorts .credits { font-size:.82rem }
+.shorts .credits { margin-top:4px }
+
+/* 受注実績 */
+#cases { background:var(--soft) }
+.cases { margin-top:32px }
+.cases article { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:10px 48px; padding-block:24px; border-top:1px solid var(--line) }
+.cases .status { margin-top:8px }
+.current { padding-top:24px; border-top:1px solid var(--line) }
+.current .status { margin-right:8px; color:#5e4300; background:#ffe88f }
+
+/* 台本とチラシの見本 */
+.demo { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:56px; margin-top:36px }
+table { width:100%; border-collapse:collapse }
+th,td { padding:13px 12px 13px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }
+thead th { color:var(--muted); font-size:.82rem }
+.script { margin-top:12px; font-size:.95rem; line-height:1.65 }
+.script tbody th { width:4.4em; font-variant-numeric:tabular-nums; white-space:nowrap }
+.script td { width:30% }
+.script td:nth-child(3) { width:27% }
+.script b { padding:2px 6px; color:#fff; background:var(--ink); -webkit-box-decoration-break:clone; box-decoration-break:clone }
+figure { position:relative; margin-top:18px }
+figcaption { margin-top:14px; font-size:.9rem }
+.zoom { display:block; margin-top:12px; padding:9px 16px; border:2px solid var(--ink); border-radius:4px; color:var(--ink); background:#fff; font:inherit; font-weight:700; cursor:pointer }
+.zoom:hover { background:var(--yellow) }
+figure .zoom::after { content:""; position:absolute; inset:0; cursor:zoom-in } /* 紙面を押しても開く */
+
+/* チラシの紙面。寸法はすべて紙幅に対する比率（cqi）なので、縮小版と拡大版が同じ組みになる */
+.flyer { container-type:inline-size; display:grid; width:100%; aspect-ratio:210/297; box-shadow:0 1px 8px #16212e40 }
+.sheet { display:flex; flex-direction:column; color:#3b1d10; background:#fbe3b4; font:600 3.9cqi/1.6 "Yu Mincho","Hiragino Mincho ProN",Georgia,serif; text-align:center }
+.flyer-head { padding:8cqi 5cqi 6cqi; color:#fff3d9; background:#64290f }
+.flyer strong { display:block; margin-top:3cqi; font-size:14.5cqi; line-height:1.25 }
+.flyer strong:lang(en) { font-size:11cqi }
+.flyer strong span,.flyer li span { display:block }
+.flyer ol { display:grid; grid-template-columns:repeat(3,1fr); flex:1; align-content:center; margin:0; padding:0 3cqi; list-style:none }
+.flyer li b { font-size:4.2cqi }
+.flyer li span { color:#7a4324 }
+.flyer i { display:block; position:relative; width:19cqi; height:19cqi; margin:0 auto 4cqi; border:1.5cqi solid #fff; border-radius:50%; background:#502311; box-shadow:.6cqi 1.2cqi 0 #c08a5c }
+.flyer i::after { content:""; position:absolute; top:36%; right:-5cqi; width:4cqi; height:4cqi; border-radius:1cqi; background:#fff }
+.flyer li:nth-child(2) i { background:#904118 }
+.flyer li:nth-child(2) i::before { content:""; position:absolute; top:3cqi; left:3cqi; width:4cqi; height:4cqi; border-radius:.8cqi; background:#fff9; box-shadow:5cqi .5cqi #fff9,2.5cqi 5cqi #fff9; transform:rotate(-14deg) }
+.flyer li:last-child i { background:radial-gradient(ellipse at 50% 38%,#fff0d0 15%,#cb8950 18% 27%,#fff0d0 30% 36%,#cb8950 39%) }
+.flyer-foot { margin:0 5cqi; padding:5cqi 0 7cqi; border-top:.5cqi solid #64290f }
+.flyer-foot b { display:flex; justify-content:space-between; margin-bottom:1.5cqi; font-size:5.2cqi }
+
+/* 拡大表示。画面の幅か高さのどちらかいっぱいまで広げる */
+#poster { width:min(calc(100vw - 16px),max(360px,calc((100dvh - 88px) / 1.4143))); max-width:none; max-height:calc(100dvh - 16px); padding:0; border:0; background:#fff }
+#poster::backdrop { background:#0a1018e0 }
+#poster form { position:sticky; top:0; z-index:1; display:flex; justify-content:flex-end; padding:6px; background:#fff }
+#poster .zoom { margin:0 }
+
+/* 動画と映画 */
+.work { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; align-items:start; margin-top:36px; padding-top:36px; border-top:1px solid var(--line) }
+.work p { margin-block:8px }
+.work-text { display:block; max-width:54em }
+.lesson,.film-play { display:block; position:relative; overflow:hidden }
+.lesson img { display:block; width:100%; height:auto }
+.film-play { aspect-ratio:16/9; background:#000 }
+.film-play img,.film-play iframe { position:absolute; width:100%; height:100%; border:0 }
+.film-play img { object-fit:cover; transform:scale(1.36) }
+.lesson::after,.film-play:not(.playing)::after { content:""; position:absolute; bottom:16px; left:16px; width:58px; height:58px; border-radius:50%; background:#16212ee6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat }
+.lesson::after { top:4%; bottom:auto; left:3%; width:min(12%,58px); height:auto; aspect-ratio:1; background-size:52% } /* 画像内の文字と字幕を避ける */
+.lesson:hover::after,.film-play:hover::after { background-color:#174ea6 }
+#horror video { width:min(100%,260px); aspect-ratio:9/16; justify-self:center }
+.film { --page:#10161f; --muted:#b3c0cd; --line:#3a4756; --link:#ffdc55; color-scheme:dark; color:#f2f5f8; background:var(--page) }
+#reel { margin:24px 0 12px }
+#reel~.meta { margin-top:10px }
+#reel~.meta a { margin-left:14px }
+
+/* 料金と相談 */
+#contact { background:var(--soft) }
+.order { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:56px; align-items:start; margin-top:24px }
+.order h3 { margin-top:28px }
+.order p { margin-top:6px }
+.rates td { width:36%; padding-right:0; font-weight:700 }
+.rates tbody th { font-weight:400 }
+.rates small { display:block; color:var(--muted); font-size:.82rem }
+.ask { padding:28px; border-radius:6px; background:var(--page) }
+.ask h3:first-child { margin-top:0 }
+.ask .button { display:block; margin-top:16px; padding-inline:8px; text-align:center }
+.steps { margin-bottom:0 }
+
+/* 末尾 */
+.enquiry { padding-block:52px; background:var(--yellow) }
+.enquiry p { margin:10px 0 20px }
+.enquiry a:not(.button) { display:inline-block; margin:12px 0 0 20px; color:var(--ink); font-weight:700 }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-block:26px; color:var(--muted); font-size:.875rem }
+
+@media (max-width:1000px) {
+  .demo,.order { grid-template-columns:minmax(0,1fr); gap:40px }
+  figure { display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:24px; align-items:end }
+  figcaption { margin:0 }
+}
+
+@media (max-width:820px) {
+  section { padding-block:48px }
+  header { flex-wrap:wrap; padding-block:10px 6px }
+  .ai-link { order:1; flex-basis:100%; padding-block:4px }
+  .hero { grid-template-columns:minmax(0,1fr); gap:30px; padding-block:24px 44px }
+  h1 { font-size:min(7.9vw,2.6rem) }
+  .pitch>p { margin-top:12px }
+  .actions { margin-top:18px }
+  .actions .button { max-width:none }
+  .facts { margin-top:16px }
+  .shorts { gap:14px; max-width:520px }
+  .cases article,.work { grid-template-columns:minmax(0,1fr) }
+  .work { gap:18px }
+  .work-text { display:block }
+}
+
+@media (max-width:560px) {
+  figure { grid-template-columns:minmax(0,190px) minmax(0,1fr); gap:16px }
+  .zoom { padding-inline:10px }
+  .rates { font-size:.92rem }
+  .rates td { width:38% }
+  .ask { padding:22px 18px }
+  .enquiry a:not(.button) { display:block; margin-left:0 }
+
+  /* 台本は4列をやめ、場面ごとに「画面・テロップ・読み上げ」を縦に並べる */
+  .script thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .script,.script tbody { display:block }
+  .script tr { display:grid; grid-template-columns:3.9em minmax(0,1fr); padding-block:14px; border-bottom:1px solid var(--line) }
+  .script tbody th { grid-row:1/4; width:auto; padding:0; border:0 }
+  .script td,.script td:nth-child(3) { display:grid; grid-template-columns:5.2em minmax(0,1fr); grid-column:2; width:auto; padding:3px 0; border:0 }
+  .script td::before { color:var(--muted); font-size:.82rem }
+  .script td:nth-child(2)::before { content:"画面" }
+  .script td:nth-child(3)::before { content:"テロップ" }
+  .script td:nth-child(4)::before { content:"読み上げ" }
+  .script td:nth-child(2):lang(en)::before { content:"Shot" }
+  .script td:nth-child(3):lang(en)::before { content:"Text" }
+  .script td:nth-child(4):lang(en)::before { content:"Voiceover" }
+  .script b { justify-self:start }
+}
+
+@view-transition { navigation:auto }
+@media (prefers-reduced-motion:reduce) { @view-transition { navigation:none } }
