@@ -203,3 +203,7 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; 
 
 @view-transition { navigation:auto }
 @media (prefers-reduced-motion:reduce) { @view-transition { navigation:none } }
+
+/* 縦型の見本が3本並ぶ画面。3本目だけが次の段に落ちないようにする */
+@media (min-width:561px) { .shorts { max-width:720px; grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media (max-width:560px) { .shorts #coffee { grid-column:1 / -1; order:-1 } }
