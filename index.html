@@ -9,6 +9,8 @@
   }
   // 応募先へ渡した図解・チラシの住所は design/ へ、映画予告編の住所は作品ダイジェストへ
   if (["#graphic", "#samples"].includes(location.hash)) location.replace("design/" + location.search + location.hash);
+  // 見本から外した広告コンテスト応募作は、素材クレジットの作品リンクへ
+  if (location.hash === "#windows") location.replace("credits/" + location.search + location.hash);
   if (location.hash === "#featured-heading") location.replace("#reel");
 </script>
 <link rel="canonical" href="https://shotarotakakura.com/portfolio/">
@@ -18,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="高倉正太郎｜動画の制作見本">
 <meta property="og:url" content="https://shotarotakakura.com/portfolio/">
-<meta property="og:image" content="https://shotarotakakura.com/portfolio/preview.png">
+<meta property="og:image" content="https://shotarotakakura.com/portfolio/preview.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="portfolio.css?v=1228e">
 <script defer src="language.js"></script>
@@ -49,6 +51,10 @@
 <section class="band dark" aria-labelledby="works-heading">
 <h1 id="works-heading" data-en="Video samples">動画の制作見本</h1>
 <div class="works tall" id="social">
+<article id="restaurant">
+<video controls playsinline preload="none" poster="komedoko/poster.jpg" src="komedoko/komedoko.mp4" aria-label="飲食店の広告" data-en="Restaurant ad"></video>
+<h3 data-en="Restaurant ad">飲食店の広告</h3>
+</article>
 <article id="coffee">
 <video controls playsinline preload="none" poster="coffee-ad/poster.jpg" src="coffee-ad/asanote-coffee.mp4" aria-label="商品広告" data-en="Product ad"></video>
 <h3 data-en="Product ad">商品広告</h3>
@@ -56,10 +62,6 @@
 <article id="hotel">
 <video controls playsinline preload="none" poster="hotel-stay/poster.jpg" src="hotel-stay/hotel-stay.mp4" aria-label="ホテル紹介" data-en="Hotel reel"></video>
 <h3 data-en="Hotel reel">ホテル紹介</h3>
-</article>
-<article id="windows">
-<video controls playsinline preload="none" poster="bova-windows-thumb.jpg" src="bova-windows.mp4" aria-label="広告コンテスト応募作" data-en="Ad contest entry"></video>
-<h3 data-en="Ad contest entry">広告コンテスト応募作</h3>
 </article>
 <article id="horror">
 <video controls playsinline preload="none" poster="peace-woman/poster.jpg" src="peace-woman/peace-woman.mp4" aria-label="ホラー" data-en="Horror short"></video>
