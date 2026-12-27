@@ -9,6 +9,10 @@ const translations = [...document.querySelectorAll("[data-en]")].map(element => 
 });
 
 const links = [...document.querySelectorAll("[data-language]")];
+// 英語で見ている人は、移った先でも英語にする。入口に英語版は無いので動画のページへ送る
+const pages = [...document.querySelectorAll("a[href$='/']:not([data-language])")]
+  .filter(link => link.origin === location.origin)
+  .map(link => ({ link, href: link.getAttribute("href") }));
 
 function showLanguage() {
   const language = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ja";
@@ -21,6 +25,10 @@ function showLanguage() {
     } else {
       element.textContent = value;
     }
+  }
+
+  for (const { link, href } of pages) {
+    link.setAttribute("href", language === "en" ? (href === "/" ? "/portfolio/" : href) + "?lang=en" : href);
   }
 
   for (const link of links) {

@@ -1,352 +1,161 @@
 <!DOCTYPE html>
-
 <html lang="ja">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <script>
   // 旧URL（github.io）で開いた人を新しい住所へ送る。?lang= と #見出し は引き継ぐ
   if (location.hostname === "class-now.github.io") {
     location.replace("https://shotarotakakura.com/portfolio/" + location.search + location.hash);
   }
+  // 応募先へ渡した図解・チラシの住所は design/ へ、映画予告編の住所は作品ダイジェストへ
+  if (["#graphic", "#samples"].includes(location.hash)) location.replace("design/" + location.search + location.hash);
+  if (location.hash === "#featured-heading") location.replace("#reel");
 </script>
-<link href="https://shotarotakakura.com/portfolio/" rel="canonical"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-en="Shotaro Takakura | Short videos, scripts &amp; design">高倉正太郎｜ショート動画・台本・図解の制作実績</title>
-<meta content="企業・団体のSNS動画、台本、図解、チラシを制作する高倉正太郎の作品集。台本と図解の受注実績、動画の制作例、料金と相談先を掲載しています。" data-en="Social videos, scripts, graphics and flyers for businesses by Shotaro Takakura. See client work, video samples, rates and contact details." name="description"/>
-<link href="portfolio.css?v=1228" rel="stylesheet"/>
-<script defer="" src="language.js"></script>
-<script defer="" src="player.js"></script>
+<link rel="canonical" href="https://shotarotakakura.com/portfolio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Shotaro Takakura | Video portfolio">高倉正太郎｜動画の制作見本</title>
+<meta name="description" content="ショート動画、横型動画、台本の制作見本。受注実績、料金。" data-en="Short and landscape videos. Samples, client work and rates.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="高倉正太郎｜動画の制作見本">
+<meta property="og:url" content="https://shotarotakakura.com/portfolio/">
+<meta property="og:image" content="https://shotarotakakura.com/portfolio/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="portfolio.css?v=1228e">
+<script defer src="language.js"></script>
+<script defer src="player.js?v=1228e"></script>
+<script defer src="/form.js?v=1228e"></script>
 </head>
 <!--
   日英の切替（language.js）の決まり
   ・data-en を付けた要素は中身の文字が丸ごと入れ替わる。中に別のタグを入れない。
   ・alt、aria-label、content のどれかがある要素では、文字ではなくその属性が入れ替わる。
+  素材の権利表記は credits/ にまとめる。作品を足したらそちらにも足す。
 -->
 <body>
-<main id="top">
-<header>
-<div class="signature"><i aria-hidden="true"></i><span data-en="Shotaro Takakura">高倉正太郎</span></div>
-<a class="ai-link" data-en="AI training &amp; setup ↗" href="https://shotarotakakura.com/#work">AI研修・環境構築 ↗</a>
-<nav aria-label="表示言語" class="languages" data-en="Language">
-<a aria-current="true" data-language="ja" href="?lang=ja" hreflang="ja" lang="ja">日本語</a>
-<a data-language="en" href="?lang=en" hreflang="en" lang="en">English</a>
+<header class="bar" id="top">
+<a class="name" href="/" data-en="Shotaro Takakura">高倉正太郎</a>
+<nav class="links" aria-label="メニュー" data-en="Menu">
+<a href="#social" data-en="Samples">見本</a>
+<a href="#cases" data-en="Clients">実績</a>
+<a href="#rates" data-en="Rates">料金</a>
+<a class="ask" href="#contact" data-en="Contact">相談</a>
+</nav>
+<nav class="languages" aria-label="表示言語" data-en="Language">
+<a href="?lang=ja" data-language="ja" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+<a href="?lang=en" data-language="en" hreflang="en" lang="en">English</a>
 </nav>
 </header>
-<div class="hero">
-<div class="pitch">
-<h1 data-en="Short videos">ショート動画</h1><p class="meta" data-en="Scriptwriting and editing of supplied footage">台本制作・支給素材の編集</p>
-
-<nav aria-label="作品集の案内" class="actions" data-en="Portfolio sections">
-<a class="button" data-en="See rates &amp; contact" href="#contact">料金・相談</a>
-<a data-en="Client work" href="#cases">受注実績</a>
-<a data-en="Video samples" href="#videos">制作例</a>
-<a data-en="Script &amp; flyer samples" href="#samples">台本・チラシ</a>
-</nav>
-
-</div>
-<div class="shorts" id="social"><article id="coffee">
-<video aria-label="コーヒー定期便の縦型広告" controls="" data-en="Vertical ad for a coffee subscription" playsinline="" poster="coffee-ad/poster.jpg" preload="metadata" src="coffee-ad/asanote-coffee.mp4"></video>
-<h2 data-en="Vertical ad: coffee subscription">縦型広告｜コーヒー定期便</h2>
-<p class="meta" data-en="Personal sample · 0:27">自主制作見本｜27秒</p>
-<details class="credits"><summary data-en="Role &amp; credits">担当と制作情報</summary>
-<p data-en="It opens with a question about the viewer's morning, then moves through the product to a single call to action. I planned the sequence, cut the footage and edited the captions and sound. The brand, prices and service are fictional.">朝の過ごし方を問いかけ、商品の特長から申し込みの案内へつなぐ広告です。構成、カット、テロップ、音の編集を担当しました。ブランド、価格、サービス内容は架空の設定です。</p>
-<a data-en="Standalone video &amp; credits (Japanese)" href="coffee-ad/">個別再生・素材と音楽</a>
-</details>
+<main>
+<section class="band dark" aria-labelledby="works-heading">
+<h1 id="works-heading" data-en="Video samples">動画の制作見本</h1>
+<div class="works tall" id="social">
+<article id="coffee">
+<video controls playsinline preload="none" poster="coffee-ad/poster.jpg" src="coffee-ad/asanote-coffee.mp4" aria-label="商品広告" data-en="Product ad"></video>
+<h3 data-en="Product ad">商品広告</h3>
 </article>
 <article id="hotel">
-<video aria-label="ホテル紹介" controls="" data-en="Hotel reel" playsinline="" poster="hotel-stay/poster.jpg" preload="metadata" src="hotel-stay/hotel-stay.mp4"></video>
-<h2 data-en="Hotel reel">ホテル紹介リール</h2>
-<p class="meta" data-en="Personal sample · 0:52">自主制作見本｜52秒</p>
-<details class="credits"><summary data-en="Role &amp; credits">担当と制作情報</summary>
-<p data-en="A day that begins in a seat overlooking the sea. I planned the sequence, cut the footage and edited the captions and music. The hotel name, location and rates are fictional.">海を眺める席から始まる一日。構成、カット、テロップ、BGM編集を担当しました。宿名・場所・料金は架空の設定です。</p>
-<a data-en="Standalone video &amp; credits (Japanese)" href="hotel-stay/">個別再生・素材と音楽</a>
-</details>
+<video controls playsinline preload="none" poster="hotel-stay/poster.jpg" src="hotel-stay/hotel-stay.mp4" aria-label="ホテル紹介" data-en="Hotel reel"></video>
+<h3 data-en="Hotel reel">ホテル紹介</h3>
 </article>
-
 <article id="windows">
-<video aria-label="縦型動画 窓は、ぜんぶ吹き出しだった。" controls="" data-en="Vertical video: The Windows Were Speech Bubbles" playsinline="" poster="bova-windows-thumb.jpg" preload="metadata">
-<source src="bova-windows.mp4" type="video/mp4"/>
-</video>
-<h2 data-en="Vertical ad: The Windows Were Speech Bubbles">縦型広告｜窓の明かり</h2>
-<p class="meta" data-en="Independent BOVA entry · 0:54">自主制作・BOVA応募作｜54秒</p>
-<details class="credits"><summary data-en="Role &amp; credits">担当と制作情報</summary>
-<p data-en="A self-produced entry for the LY Corporation brief. What looks like a chat screen turns out to be the windows of an apartment building. As the camera keeps pulling back, the lights across the city form a giant exclamation mark. I arranged the lights and designed the pullback.">担当：光の配置・カメラを引く場面の画面設計。LINEヤフーの課題による自主制作。</p>
-</details>
+<video controls playsinline preload="none" poster="bova-windows-thumb.jpg" src="bova-windows.mp4" aria-label="広告コンテスト応募作" data-en="Ad contest entry"></video>
+<h3 data-en="Ad contest entry">広告コンテスト応募作</h3>
+</article>
+<article id="horror">
+<video controls playsinline preload="none" poster="peace-woman/poster.jpg" src="peace-woman/peace-woman.mp4" aria-label="ホラー" data-en="Horror short"></video>
+<h3 data-en="Horror short">ホラー</h3>
 </article>
 </div>
-</div>
-<section aria-labelledby="videos-heading" id="videos">
-<h2 data-en="Video samples: demo, story and explainer" id="videos-heading">動画の制作例｜サービス紹介・物語・解説</h2>
-
-<article class="work">
-<a class="lesson" href="https://youtu.be/4KsMtj0pSYU"><img alt="LessonPackの教材をスマホで開く場面。YouTubeで再生" data-en="LessonPack open on a phone. Play on YouTube" height="720" src="lessonpack.jpg" width="1280"/></a>
-<div>
-<h3 data-en="Product demo: LessonPack, language lessons without internet access">サービス紹介｜通信環境がなくても学べる語学教材 LessonPack</h3>
-<p class="meta" data-en="Screen recording with English captions · 1:37 · Personal project">操作デモ｜英語字幕｜1分37秒｜自主制作</p>
-<p data-en="A student shares a phone with her family and cannot join online classes at home. The demo follows one lesson from the teacher’s computer to a quiz on that phone, completed offline, using real screen recordings.">家族でスマホを共有し、家ではオンライン授業を見られない生徒。先生がパソコンで教材を作り、生徒が通信なしで復習問題を解くまでを、実際の操作画面で見せます。</p>
-<a data-en="Watch the LessonPack demo on YouTube" href="https://youtu.be/4KsMtj0pSYU">LessonPackの紹介動画をYouTubeで見る</a>
-</div>
-</article>
-<article class="work" id="horror">
-<video aria-label="毎晩ピースする女" controls="" data-en="Horror short" playsinline="" poster="peace-woman/poster.jpg" preload="none" src="peace-woman/peace-woman.mp4"></video>
-<div>
-<h3 data-en="Horror short: A nightly peace sign">ホラー｜毎晩ピースする女</h3>
-<p class="meta" data-en="Personal sample · 0:54">自主制作見本｜54秒</p>
-<p data-en="I handled everything from script to edit, varying the character’s expressions and hand shapes and combining the illustrations with synthetic voices and captions.">台本から編集まで担当。イラストの表情や手の形を変え、合成音声とテロップを組み合わせました。</p>
-<a data-en="Standalone video &amp; credits (Japanese)" href="peace-woman/">個別再生・イラストと音声</a>
-</div>
-</article>
-<article class="work">
-<video aria-label="動画 セラミックスを探す、ある一日。" controls="" data-en="Video: A Day Looking for Ceramics" playsinline="" poster="ceramics-a-day-thumb.jpg" preload="none">
-<source src="ceramics-a-day.mp4?v=20261219" type="video/mp4"/>
-</video>
-<div>
-<h3 data-en="Science explainer: A Day Looking for Ceramics">科学解説｜セラミックスを探す、ある一日。</h3>
-<p class="meta" data-en="YouTube video and graphic posts · 1:00 · 2026 · Ceramic Society of Japan contest entries">YouTube動画・図解投稿｜約1分｜2026年｜日本セラミックス協会コンテスト応募作品</p>
-<p data-en="A one-minute video and two graphic posts about ceramics in everyday life. The subjects range from tiny components inside a phone to a concept for charging a device by walking.">身近なセラミックスを題材にした約1分の動画と図解2点。スマートフォンの中の小さな部品から、歩くたびに充電する仕組みのアイデアまでを紹介します。</p>
-<p data-en="I structured the story around a day and re-edited the photographs and sound for this portfolio.">一日の時刻に沿って構成し、作品集版では写真と音を再編集しました。</p>
-<ul class="list">
-<li><a data-en="Watch the original entry on YouTube" href="https://youtu.be/IXx3AZ6D2HM">応募時の原版をYouTubeで見る</a></li>
-<li><a data-en="Graphic: About a thousand ceramic components in your hand" href="https://www.youtube.com/post/Ugkxug4MTRrhLVTjhmljYa1JiaQAu8_SDumY">図解「手のひらの中に、セラミックスが約1000粒。」</a></li>
-<li><a data-en="Graphic: Charge with every step" href="https://www.youtube.com/post/UgkxOgYH5P5uMb1mkKslsWutktkkTAA411vd">図解「歩くたびに、充電。」</a></li>
-</ul>
-<details class="credits"><summary data-en="Portfolio edit: images, sound and credits">作品集版の画像・音楽・効果音</summary>
-<p data-en="This portfolio edit combines Gemini-generated images with photographs of a bathroom sink, a ceramic knife, a spark plug insulator, a power line insulator and space shuttle tiles.">作品集版では、Geminiで生成した画像に、洗面台、包丁、点火プラグの絶縁体、電線の碍子、スペースシャトルの耐熱タイルの実写を組み合わせました。</p>
-<span data-en="Music">音楽</span>　<a href="https://opentracks.com/bgm/detail/10963">Picnic</a> ／ hotaru sounds<br/>
-<span data-en="Sound effects">効果音</span>　<a data-en="Sound Effect Lab" href="https://soundeffect-lab.info/">効果音ラボ</a><br/>
-<span data-en="Bathroom sink">洗面台の写真</span>　Chris McKenna (Thryduulf) · Wikimedia Commons<br/>
-<span data-en="Ceramic knife">包丁の写真</span>　WLU · Wikimedia Commons<br/>
-<span data-en="Power line insulators">碍子の写真</span>　Frobbster (CC0) · Wikimedia Commons<br/>
-<span data-en="Spark plug photograph">点火プラグの写真</span>　<a href="https://commons.wikimedia.org/wiki/File:Spark_plug_insulator.jpeg">Industry shill (Wikimedia Commons)</a><br/>
-<span data-en="Heat shield photograph">耐熱タイルの写真</span>　<a href="https://images.nasa.gov/details/s114e6388">NASA / Stephen K. Robinson (STS-114)</a>
-</details>
-</div>
-</article>
-</section>
-<section aria-labelledby="cases-heading" id="cases">
-<h2 data-en="Client work: scripts and graphics" id="cases-heading">台本・図解の受注実績</h2>
-
-<div class="cases">
-<article id="food">
-<div>
-<h3 data-en="Short script for a dessert">スイーツ紹介のショート台本</h3>
-
-<span class="status" data-en="Paid trial">有償テスト</span>
-</div>
-
-<details><summary data-en="Scope">担当内容</summary><p class="meta" data-en="Script · 15–30 sec">台本｜15〜30秒想定</p><p data-en="The script opens by asking viewers to guess the flavor, then returns to that question in its closing line. I described the textures in everyday spoken Japanese.">冒頭で味を問いかけ、最後の呼びかけで同じ問いに戻る構成です。食感は、声に出して自然な話し言葉で表現しました。</p></details></article>
-<article id="travel">
-<div>
-<h3 data-en="Script on travel membership benefits">旅行サービスの会員特典を紹介する台本</h3>
-
-<span class="status" data-en="Paid trial">有償テスト</span>
-</div>
-
-<details><summary data-en="Scope">担当内容</summary><p class="meta" data-en="Script · 500+ Japanese characters">台本｜500字以上のご指定</p><p data-en="I started with a concrete example of what a trip costs, then showed how members can use their benefits. The ending invites viewers to save the video for their next trip.">旅費の具体例から入り、会員特典の使い方へつなげました。最後は、次の旅行に備えて動画を保存してもらう呼びかけで結んでいます。</p></details></article>
-<article id="science">
-<div>
-<h3 data-en="Short script on a natural mystery">自然現象の謎を解くショート台本</h3>
-
-<span class="status" data-en="Paid trial">有償テスト</span>
-</div>
-
-<details><summary data-en="Scope">担当内容</summary><p class="meta" data-en="Script · 30–60 sec">台本｜30〜60秒想定</p><p data-en="I checked the observational research paper against official announcements before writing. The mystery is set up at the start and answered in the final line, giving viewers a reason to stay.">観測論文と公的発表を照合したうえで執筆しました。冒頭で謎を示し、答えは最後の一文に。続きが気になる順番で組み立てています。</p></details></article>
-<article id="graphic">
-<div>
-<h3 data-en="Explainer graphic for X">X投稿用の図解</h3>
-
-<span class="status" data-en="Paid trial">有償テスト</span>
-</div>
-
-<details><summary data-en="Scope">担当内容</summary><p class="meta" data-en="Graphic · 1 PNG, 900 × 1200 px">図解｜PNG 1点、900×1200px</p><p data-en="I turned the client’s source material into headings and diagrams on a single portrait image. Before delivery, I checked the reading order at a phone width of 360 px.">支給資料の要点を、見出しと図で縦長の1枚に整理しました。スマホの幅360pxで読む順番を確かめてから納品しています。</p></details></article>
-</div>
-
-</section>
-<section aria-labelledby="samples-heading" id="samples">
-<h2 data-en="Script and flyer samples: a café event" id="samples-heading">台本とチラシの見本｜喫茶店の告知</h2>
-
-<div class="demo">
+<div class="works wide" id="videos">
 <article>
-<h3 data-en="Short ad script · 15 sec concept">ショート広告の台本｜15秒想定</h3>
-<details><summary data-en="One bean, three tastes. · Full script">同じ豆で、味は3つ。｜台本全文</summary><p class="voice" data-en="First, the fresh aroma. Crisp over ice. Smooth with milk. Saturday mornings at Café Soranoha.">まずは、いれたての香り。<br/>氷ですっきり。ミルクでまろやか。<br/>土曜の朝は、喫茶ソラノハで。</p></details>
+<a class="play" href="https://youtu.be/4KsMtj0pSYU" data-youtube="4KsMtj0pSYU" aria-label="LessonPackの紹介動画を再生" data-en="Play the LessonPack demo"><img src="lessonpack.jpg" alt="" width="1280" height="720"></a>
+<h3 data-en="App demo">アプリデモ</h3>
+<small>LessonPack</small>
 </article>
 <article>
-<h3 data-en="Event flyer · A4 portrait">告知チラシ｜A4縦</h3>
-<figure>
-<div class="flyer" style="cursor:zoom-in">
-<div class="sheet">
-<div class="flyer-head">
-<span data-en="CAFÉ SORANOHA / Morning tasting">喫茶ソラノハ ／ 朝の飲み比べ</span>
-<strong><span data-en="One bean,">同じ豆で、</span> <span data-en="three flavors.">3つの味。</span></strong>
-</div>
-<ol>
-<li><i></i><b data-en="Black">そのまま</b><span data-en="Aromatic">香りを楽しむ</span></li>
-<li><i></i><b data-en="Over ice">氷を入れて</b><span data-en="Crisp">すっきりと</span></li>
-<li><i></i><b data-en="With milk">ミルクを注いで</b><span data-en="Mellow">まろやかに</span></li>
-</ol>
-<div class="flyer-foot">
-<b><span data-en="Saturday at 9 am">土曜の朝9時から</span> <span data-en="¥600 per person">お一人様600円</span></b>
-<span data-en="Café Soranoha, 1F · Reserve at the counter">喫茶ソラノハ 1階テラス ｜ ご予約は店頭で</span>
-</div>
-</div>
-</div>
-<figcaption>
-<span data-en="The tasting order becomes a simple diagram, with the time, price and booking details together at the bottom.">飲み比べの順番を図解し、日時・料金・予約方法を下にまとめました。</span>
-<button aria-haspopup="dialog" class="zoom" data-en="Enlarge flyer" id="poster-open" type="button">チラシを拡大</button>
-</figcaption>
-</figure>
+<video controls playsinline preload="none" poster="ceramics-a-day-thumb.jpg" src="ceramics-a-day.mp4?v=20261219" aria-label="科学解説 セラミックスを探す、ある一日。" data-en="Science explainer: A Day Looking for Ceramics"></video>
+<h3 data-en="Science explainer">科学解説</h3>
+<small data-en="A Day Looking for Ceramics">セラミックスを探す、ある一日。</small>
+</article>
+<article id="reel">
+<video controls playsinline preload="none" poster="showreel-2026-thumb.jpg" src="showreel-2026.mp4?v=20261219" aria-label="映像ダイジェスト" data-en="Showreel 2026"></video>
+<h3 data-en="Showreel">映像ダイジェスト</h3>
 </article>
 </div>
-</section>
-<section aria-labelledby="contact-heading" id="contact">
-<h2 data-en="Rates and enquiries" id="contact-heading">料金・ご相談</h2>
-<div class="order">
-<div>
-<table class="rates">
-<thead><tr><th data-en="Service" scope="col">制作内容</th><th data-en="Price incl. tax" scope="col">料金（税込）</th></tr></thead>
+<details id="script">
+<summary data-en="Script sample: product ad">商品広告の台本見本</summary>
+<table>
+<thead><tr><th scope="col" data-en="Picture">画面</th><th scope="col" data-en="Narration">ナレーション</th></tr></thead>
 <tbody>
-<tr><th data-en="Short scripts · 3 or more" scope="row">ショート台本（3本から）</th><td data-en="¥1,500 each">1,500円／本</td></tr>
-<tr><th data-en="YouTube scripts" scope="row">YouTube台本</th><td data-en="¥3,000 each">3,000円／本</td></tr>
-<tr><th data-en="Infographics" scope="row">図解</th><td data-en="¥3,000 each">3,000円／枚</td></tr>
-<tr><th scope="row"><span data-en="Vertical editing · your footage, 30–60 sec">縦型動画編集（撮影素材あり、30秒〜1分）</span><small data-en="Cuts, captions, music and effects. Delivered as MP4.">カット・テロップ・BGM・効果音込み。MP4で納品</small></th><td data-en="¥4,000 each · ¥3,500 each for 5+">4,000円／本、5本以上は3,500円／本</td></tr>
-<tr><th data-en="AI shorts · up to 60 sec" scope="row">AI生成ショート（60秒まで）</th><td data-en="From ¥8,000 each">8,000円〜／本</td></tr>
-<tr><th scope="row"><span data-en="Product video · your photos and text">商品紹介動画（商品写真と説明文あり）</span><small data-en="Your product’s features and everyday uses, shown in motion from your photos and text. Vertical or landscape.">商品写真と説明文から、商品の特長や使う場面を動きのある映像で紹介。縦型・横型に対応</small></th><td data-en="¥8,000 each">8,000円／本</td></tr>
-<tr><th data-en="Flyers" scope="row">チラシ</th><td data-en="¥8,000 each">8,000円／点</td></tr>
-<tr><th data-en="App or web service demo" scope="row">アプリ・Webサービスのデモ動画</th><td data-en="¥10,000 each">10,000円／本</td></tr>
-<tr><th scope="row"><span data-en="Landscape video editing · up to 10 min">横型動画編集（10分まで）</span><small data-en="Cuts, captions, music, effects and graphic inserts.">カット・テロップ・BGM・効果音に加え、図や画像も挿入</small></th><td data-en="¥10,000 each">10,000円／本</td></tr>
+<tr><td data-en="A hand stops an alarm clock. A window in the morning">目覚ましを止める手、朝の窓辺</td><td data-en="What gets you up in the morning?">朝、何を楽しみに起きてる？</td></tr>
+<tr><td data-en="Pouring hot water. A steaming cup">湯を注ぐ、湯気の立つカップ</td><td data-en="For me, it is this aroma, the moment the water goes in.">私は、お湯を注いだ瞬間の、この香り。</td></tr>
+<tr><td data-en="A heap of beans. Falling beans">豆の山、落ちる豆</td><td data-en="Asanote Coffee ships its beans the day after roasting.">アサノテ珈琲は、焙煎した翌日に豆を送り出します。</td></tr>
+<tr><td data-en="A cup on a bed of beans">豆の上のカップ</td><td data-en="200 grams arrive once a month.">月に一度、200グラムが届きます。</td></tr>
+<tr><td data-en="Beans in a mill. Falling grounds">ミルの豆、落ちる粉</td><td data-en="Whole beans if you grind your own, or choose a grind.">自分で挽くなら豆のまま。挽き方も選べます。</td></tr>
+<tr><td data-en="A heap of beans. Steam">豆の山、湯気</td><td data-en="Still have beans left? Skip a month any time.">まだ豆が残ってたら、いつでもお休みできます。</td></tr>
+<tr><td data-en="Pouring hot water. The price screen">湯を注ぐ、価格の画面</td><td data-en="Give your mornings something to look forward to.">朝の楽しみ、あなたも試してみてね。</td></tr>
 </tbody>
 </table>
-<h3 data-en="Turnaround">納期の目安</h3>
-<p data-en="Vertical edits usually take 2–3 days from receipt of your footage. For video editing, 24-hour delivery is available for an extra 30%.">縦型動画の編集は、素材をいただいてから2〜3日が目安です。動画編集の24時間納品は、料金の30％増しで承ります。</p>
-<h3 data-en="What AI shorts include">AI生成ショートに含まれるもの</h3>
-<p data-en="Send me a topic and key message. I handle the script, generated visuals, AI narration, music and editing.">テーマと伝えたいことをもとに、台本・映像生成・AIナレーション・音楽・編集まで一括で制作します。</p>
-</div>
-<div class="ask">
-<h3 data-en="Email me about your project">メールでご相談ください</h3>
-<p data-en="These details help me get started. Send whatever you have decided so far.">次の内容が分かると、制作に進みやすくなります。決まっているところまでお書きください。</p>
-<ul class="list">
-<li data-en="What you need, and how many">作りたいものと本数</li>
-<li data-en="Your audience and where it will appear">届けたい相手と掲載先</li>
-<li data-en="Any footage, documents or reference videos">お手元の素材や参考動画</li>
-<li data-en="Your preferred deadline">ご希望の納期</li>
+</details>
+</section>
+
+<section class="band pale">
+<div class="facts long">
+<div class="panel" id="cases">
+<h3 data-en="Client work">受注実績</h3>
+<ul class="rows">
+<li><span data-en="Restaurant video">飲食店紹介動画</span><small data-en="Editing">編集</small></li>
+<li id="food"><span data-en="Food short">グルメショート動画</span><small data-en="Script">台本</small></li>
+<li id="science"><span data-en="Mystery short">謎解きショート動画</span><small data-en="Script">台本</small></li>
+<li id="travel"><span data-en="Travel service video">旅行サービス紹介動画</span><small data-en="Script">台本</small></li>
 </ul>
-<h3 data-en="How it works">ご依頼の流れ</h3>
-<ol class="steps">
-<li data-en="Share your brief and materials">素材・ご要望の共有</li>
-<li data-en="First draft">初稿の提出</li>
-<li data-en="Up to two free revisions">修正2回まで無料</li>
-<li data-en="Final delivery">完成データの納品</li>
-</ol>
-<a class="button" href="mailto:shotaro.takakura@gmail.com">shotaro.takakura@gmail.com</a>
+</div>
+<div class="panel" id="rates">
+<h3><span data-en="Rates">料金</span><small data-en="Per video, tax included">1本、税込</small></h3>
+<dl class="rows">
+<div><dt><span data-en="Vertical video editing">縦型動画編集</span><small data-en="up to 1 min">1分まで</small></dt><dd data-en="¥4,000">4,000円</dd></div>
+<div><dt><span data-en="Vertical video editing">縦型動画編集</span><small data-en="5 or more">5本以上</small></dt><dd data-en="¥3,500 each">1本3,500円</dd></div>
+<div><dt><span data-en="Landscape video editing">横型動画編集</span><small data-en="up to 10 min">10分まで</small></dt><dd data-en="¥10,000">10,000円</dd></div>
+<div><dt><span data-en="Product video">商品紹介動画</span><small data-en="from your photos">商品写真から</small></dt><dd data-en="¥8,000">8,000円</dd></div>
+<div><dt data-en="App or web demo">アプリ・Webデモ</dt><dd data-en="¥10,000">10,000円</dd></div>
+<div><dt><span data-en="AI-generated short">AI生成ショート</span><small data-en="up to 1 min">1分まで</small></dt><dd data-en="from ¥8,000">8,000円〜</dd></div>
+<div><dt><span data-en="Short script">ショート台本</span><small data-en="3 or more">3本から</small></dt><dd data-en="¥1,500 each">1本1,500円</dd></div>
+<div><dt data-en="YouTube script">YouTube台本</dt><dd data-en="¥3,000">3,000円</dd></div>
+<div><dt data-en="24-hour video editing">動画編集の24時間納品</dt><dd data-en="+30%">30％増し</dd></div>
+<div><dt><span data-en="Revisions">修正</span><small data-en="up to 2">2回まで</small></dt><dd data-en="Free">無料</dd></div>
+</dl>
 </div>
 </div>
 </section>
-<section aria-labelledby="film-heading" class="film">
-<h2 data-en="Films and trailers" id="film-heading">映画・予告編</h2>
-<h3 data-en="Showreel 2026" id="reel">ショーリール 2026</h3>
-<video aria-label="ショーリール 2026" controls="" data-en="Showreel 2026" playsinline="" poster="showreel-2026-thumb.jpg" preload="none">
-<source src="showreel-2026.mp4?v=20261219" type="video/mp4"/>
-</video>
-<p class="meta">
-<span data-en="Personal work · 1:13">自主制作｜1分13秒</span>
-<a data-en="Download MP4" href="showreel-2026.mp4?v=20261219">MP4をダウンロード</a>
-</p>
-<details class="credits"><summary data-en="Showreel audio and photo credits">ショーリールの音楽・効果音・写真</summary>
-<span data-en="Music">音楽</span>　<a href="https://opentracks.com/bgm/detail/11734">落涙</a> ／ ゆうり (Yuli Audio Craft)<br/>
-<span data-en="Sound effects">効果音</span>　<a data-en="Sound Effect Lab" href="https://soundeffect-lab.info/">効果音ラボ</a><br/>
-<span data-en="The Last Word · dialogue via AKOOL and edge-tts, original score by Shotaro Takakura using Claude and Python.">『The Last Word』の台詞はAKOOLとedge-ttsを使用。原版の劇伴は高倉正太郎がClaudeとPythonを使って制作。</span><br/>
-<span data-en="Spark plug photograph · Industry shill (Wikimedia Commons)">点火プラグの写真　Industry shill (Wikimedia Commons)</span><br/>
-<a data-en="Space shuttle tiles · NASA / Stephen K. Robinson" href="https://images.nasa.gov/details/s114e6388">耐熱タイルの写真　NASA / Stephen K. Robinson</a>
-</details>
-<article aria-labelledby="featured-heading" class="work">
+
+<section class="band" id="contact" aria-labelledby="contact-heading">
+<div class="reach">
 <div>
-<a aria-label="The Last Word の予告編を再生" class="film-play" data-en="Play the trailer for The Last Word" data-youtube="p9SJ1o1zdzI" href="https://youtu.be/p9SJ1o1zdzI">
-<img alt="暖炉のそばで光る家庭用AIと子ども" data-en="A child beside a glowing home AI by a fireplace" height="1080" src="the-last-word-poster.jpg" width="1920"/>
-</a>
+<h2 id="contact-heading" data-en="Get a quote">相談・見積り</h2>
+<a href="mailto:shotaro.takakura@gmail.com">shotaro.takakura@gmail.com</a>
+<p><span data-en="Shotaro Takakura">高倉正太郎</span><br><span data-en="Student, Kokugakuin University">國學院大學在学</span><br><span data-en="Tokyo, remote">東京・オンライン対応</span></p>
 </div>
-<div>
-<h3 data-en="The Last Word" id="featured-heading">The Last Word｜最後の言葉</h3>
-<p class="meta" data-en="AI film trailer · 1:22 · 2026 · AKOOL Film Challenge entry">AI映画予告編｜1分22秒｜2026年｜AKOOL Film Challenge 応募版</p>
-<p data-en="In 2089, the last speaker of a mountain language has died. An old home AI is the only one who remembers it. A hearing declares the language dead. A child by a fireplace proves it is still alive.">2089年、山間部で話されていた言語の最後の話者が亡くなる。その言葉を覚えているのは古い家庭用AIだけ。審問で消滅を宣告された言葉を、暖炉のそばにいる子どもがよみがえらせる。</p>
-<p data-en="I wrote the script, edited the trailer and composed the original score.">脚本・編集・オリジナル音楽を担当しました。</p>
-<a data-en="Watch the AKOOL Film Challenge version on YouTube (1:22)" href="https://youtu.be/p9SJ1o1zdzI">AKOOL応募版をYouTubeで見る（1分22秒）</a>
-<details class="credits"><summary data-en="Production tools &amp; language">制作ツールと作中の言語</summary>
-<p data-en="For the AKOOL entry, Shotaro Takakura used Claude for the script, editing and original score. Images were generated with Gemini, motion with AKOOL, and additional voices with edge-tts. Kaelun is a fictional language.">AKOOL応募版は、高倉正太郎が脚本・編集・オリジナル音楽の制作にClaudeを使用。静止画にGemini、動画化にAKOOL、追加音声にedge-ttsを使用。作中の言語「Kaelun」は架空です。</p>
-<p data-en="A separate version was submitted to the AI LAB CREATION Open Division.">別版の応募先　AI LAB CREATION 自由部門</p>
-</details>
+<form action="/api/contact" id="contact-form" method="post">
+<label><span data-en="Name">お名前</span><input autocomplete="name" maxlength="100" name="name" required></label>
+<label><span data-en="Email">メールアドレス</span><input autocomplete="email" maxlength="200" name="email" required type="email"></label>
+<label class="full"><span><span data-en="Company">会社名・屋号</span> <small data-en="optional">任意</small></span><input autocomplete="organization" maxlength="200" name="company"></label>
+<label class="full"><span data-en="What you want to make">作りたい動画</span><textarea maxlength="4000" name="message" required rows="4"></textarea></label>
+<label class="hp" aria-hidden="true">空欄のまま<input autocomplete="off" name="website" tabindex="-1"></label>
+<button class="send" type="submit" data-en="Send">送信</button>
+<p class="full" id="form-status" role="status" aria-live="polite"></p>
+</form>
 </div>
-</article>
-<article class="work">
-<video aria-label="短編映画 あたたかい" controls="" data-en="STILL WARM short film" playsinline="" poster="still-warm-thumb.jpg" preload="none">
-<source src="still-warm.mp4?v=20261219" type="video/mp4"/>
-</video>
-<div>
-<h3 data-en="STILL WARM">あたたかい｜STILL WARM</h3>
-<p class="meta" data-en="AI short film · 1:15 · 2026 · AI LAB CREATION Open Division entry">AI短編映画｜1分15秒｜2026年｜AI LAB CREATION 自由部門応募作</p>
-<p data-en="In a snowbound mountain village, an old vending machine is the last light still on. For forty years, a woman has come every night for a warm drink. The machine tells their story through its digital display.">雪深い山あいの村で、最後まで灯りをともす自動販売機。毎晩、温かい飲み物をひとつ買いに来る女性を、40年見守ってきた。二人の物語を、自販機の電光表示が語る。</p>
-<p data-en="I developed the story, edited the film and designed its sound.">物語・編集・音の制作を担当しました。</p>
-<details class="credits"><summary data-en="Tools &amp; subtitles">制作ツールと字幕</summary>
-<p data-en="A film by Shotaro Takakura. The original used Claude for story, editing and sound, Gemini for stills, and AKOOL for motion. Japanese text with English subtitles.">高倉正太郎の応募作品。原版は物語・編集・音の制作にClaude、静止画にGemini、動画化にAKOOLを使用。日本語の画面表示と英語字幕付き。</p>
-</details>
-<details class="credits"><summary data-en="Portfolio edit: audio credits">作品集版の音楽・効果音</summary>
-<p data-en="Music, sound effects and English subtitles were revised for this version.">作品集版は、応募作の音楽・効果音と英語字幕を再編集しています。</p>
-<span data-en="Music">音楽</span>　<a href="https://opentracks.com/bgm/detail/11734">落涙</a> ／ ゆうり (Yuli Audio Craft)<br/>
-<span data-en="Sound effects">効果音</span>　<a data-en="Sound Effect Lab" href="https://soundeffect-lab.info/">効果音ラボ</a>
-</details>
-</div>
-</article>
-<article class="work work-text">
-<h3>Lost Property, Tomorrow</h3>
-<p class="meta" data-en="Series teaser · 1:15 · 2026 · Cascade Greenlight entry">シリーズ予告編｜1分15秒｜2026年｜Cascade Greenlight 応募作</p>
-<p data-en="At the last station on a Tokyo commuter line, a night clerk starts receiving items that people will lose tomorrow. Then a tag arrives bearing the clerk’s own name.">東京の通勤路線の終点にある遺失物取扱所。夜勤の係員のもとに、明日になって人がなくすはずの物が届きはじめる。やがて、係員自身の名前が書かれた札が届く。</p>
-<p data-en="I planned the sequence of shots and the timing of the subtitles.">予告編のカット構成と字幕のタイミングを設計しました。</p>
-<a data-en="Watch the teaser on YouTube" href="https://youtu.be/YFGqkHwWUY0">予告編をYouTubeで見る</a>
-</article>
-<article class="work work-text">
-<h3 data-en="Games and tools">ゲーム・ツール</h3>
-<ul class="list">
-<li><a href="https://classnow.itch.io/in-the-black">In the Black</a>
-<span data-en="Independent project · browser game with a design document and budget (ZOUD GameLab jam, 2026)">自主制作｜設計書と予算資料を付けたブラウザゲーム（ZOUD GameLab jam、2026年）</span></li>
-<li><strong>Veil</strong>
-<span data-en="Independent project · hybrid on-device AI project (#BuildHybridAI 2026)">自主制作｜端末内処理を組み合わせたAIプロジェクト（#BuildHybridAI 2026）</span>
-<a data-en="Demo · 2:46" href="https://youtu.be/gEQJn1P5fXA">デモ動画（2:46）</a></li>
-<li><strong>Phantom Watt Hunter</strong>
-<span data-en="Independent project · standby-power audit tool">自主制作｜待機電力を調べるツール</span>
-<a data-en="Demo · 1:45" href="https://youtu.be/r3P1oPuDQMY">デモ動画（1:45）</a></li>
-<li><strong>Pause Before Pay</strong>
-<span data-en="Independent project · on-device scam-message checker">自主制作｜端末上で詐欺メッセージを確認するツール</span>
-<a data-en="Demo · 1:54" href="https://youtu.be/_ySNtQo9DbI">デモ動画（1:54）</a></li>
-<li><a href="https://github.com/Class-now">GitHub · Class-now</a></li>
-</ul>
-</article>
 </section>
-<section aria-labelledby="enquiry-heading" class="enquiry">
-<h2 data-en="Tell me what you want to make" id="enquiry-heading">作りたいものを、お聞かせください</h2>
-<p data-en="Videos, scripts, graphics or flyers: email me with what you have in mind.">動画、台本、図解、チラシのご相談をメールで承ります。</p>
-<a class="button" href="mailto:shotaro.takakura@gmail.com">shotaro.takakura@gmail.com</a>
-<a data-en="Rates and process" href="#contact">料金とご依頼の流れ</a>
-</section>
-<footer>
-<a data-en="Back to top" href="#top">ページ上部へ</a>
-<span data-en="Shotaro Takakura · Kokugakuin University, Faculty of Letters">高倉正太郎｜國學院大學 文学部</span>
-</footer>
 </main>
-<dialog aria-label="チラシ見本" data-en="Sample flyer" id="poster">
-<form method="dialog"><button autofocus="" class="zoom" data-en="Close">閉じる</button></form>
-<div id="poster-sheet"></div>
-</dialog>
+<footer>
+<span data-en="© 2026 Shotaro Takakura">© 2026 高倉正太郎</span>
+<span><a href="design/" data-en="Infographics and flyers">図解・チラシ</a>　<a href="credits/" data-en="Material credits">素材クレジット</a></span>
+</footer>
 <script>
-  // チラシの拡大。開くたびに紙面を写し、そのとき表示中の言語に合わせる
-  const poster = document.getElementById("poster");
-  document.querySelector("figure .flyer").addEventListener("click", () => document.getElementById("poster-open").click());
-  document.getElementById("poster-open").addEventListener("click", () => {
-    const flyer = document.querySelector("#samples .flyer").cloneNode(true);
-    document.getElementById("poster-sheet").replaceChildren(flyer);
-    poster.showModal();
-  });
-  // 紙面の外側を押しても閉じる。戻る操作で言語が変わるときも閉じる
-  poster.addEventListener("click", event => { if (event.target === poster) poster.close(); });
-  window.addEventListener("popstate", () => poster.close());
+  // 台本見本の住所で来た人には、開いた状態で見せる
+  const openScript = () => { if (location.hash === "#script") document.getElementById("script").open = true; };
+  openScript();
+  addEventListener("hashchange", openScript);
 </script>
 </body>
 </html>
