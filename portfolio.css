@@ -214,3 +214,19 @@ main .hero{display:block;padding:24px 0 36px}.pitch h1{font-size:24px}.pitch .ac
 .hero .shorts{max-width:850px;margin:auto}.shorts video{border-radius:0}.voice{line-height:2.3;margin-top:16px}
 main section h2{font-size:22px}main section h3{font-size:17px}
 @media(max-width:560px){.hero .shorts #coffee{grid-column:auto}.shorts #windows{grid-column:1/-1;max-width:48%}.pitch .actions{gap:8px 12px;font-size:13px}}
+
+body:has(#videos) { --cinema:#f8dfd3; --studio:#cdebe5; --rates:#f6e6b8; --desk:#dce6fa; --edit:#eee5fa; --muted:#374759; --link:#76351d; --red:#76351d }
+main>section { padding-block:clamp(36px,5vw,76px); border:0 }
+main>section>h2, main .pitch h1 { font-size:clamp(23px,2.5vw,34px); line-height:1.45; margin:0 0 24px; text-wrap:balance }
+main>#video, main>.hero, main>#samples { background:var(--cinema) }
+main>#work { background:var(--studio) }
+main>#plans, main>#contact:has(#contact-heading) { background:var(--rates) }
+main>#contact, main>.enquiry { background:var(--desk) }
+main>#videos { background:var(--edit) }
+main>#cases { background:#d3e4f5; --line:#869fb8 }
+body:has(#videos) header,body:has(#videos) footer { border:0 }
+
+main .hero { padding-block:32px 52px }
+main .pitch { max-width:850px; margin:auto }
+main .pitch h1 { margin-bottom:8px }
+@media(max-width:560px){ #samples .voice { line-height:1.9; text-wrap:pretty } }
